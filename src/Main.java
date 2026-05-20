@@ -1,13 +1,23 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Escriba el nombre del empleado fijo:");
+        String nombre = sc.nextLine();
+        System.out.println("Escriba los años en la empresa:");
+        int aniosHoras = sc.nextInt();
+        sc.nextLine();
+
+        EmpleadoFijo empleado = new EmpleadoFijo(nombre);
+        System.out.println("El empleado " + empleado.getNombre() + " tiene un salario de " + empleado.calcularSalaio(aniosHoras));
+
+        System.out.println("Escriba el nombre del empleado por horas: ");
+        nombre = sc.nextLine();
+        System.out.println("Escriba las horas trabajadas este mes: ");
+        aniosHoras = sc.nextInt();
+        sc.nextLine();
+        EmpleadoPorHoras empleado2 = new EmpleadoPorHoras(nombre);
+        System.out.println("El empleado " + empleado2.getNombre() + " tiene un salario de " + empleado2.calcularSalaio(aniosHoras));
+    }
 }
